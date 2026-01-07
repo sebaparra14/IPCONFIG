@@ -1,0 +1,106 @@
+.services-section {
+  background-color: #050505;
+  padding: 100px 0;
+  overflow: hidden;
+
+  .section-title {
+    text-align: center;
+    color: white;
+    font-size: 2.8rem;
+    margin-bottom: 60px;
+    font-weight: 900;
+    .yellow { color: #ffcc00; }
+  }
+}
+
+.carousel-container {
+  width: 100%;
+  position: relative;
+  display: flex;
+}
+
+.carousel-track {
+  display: flex;
+  gap: 30px;
+  /* Animación continua de 40s (ajusta según la velocidad deseada) */
+  animation: linearScroll 40s linear infinite;
+  padding: 20px 0;
+
+  &:hover {
+    animation-play-state: paused;
+  }
+}
+
+/* EL DISEÑO DE VIDRIO QUE SOLICITASTE */
+.glass-card {
+  min-width: 350px;
+  height: 450px;
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  
+  /* Efecto Glassmorphism */
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px); 
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 204, 0, 0.2); /* Borde sutil amarillo */
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.8;
+    transition: 0.6s ease;
+  }
+
+  .card-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 30px;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+    text-align: center;
+    z-index: 2;
+
+    h3 {
+      color: #ffcc00;
+      font-size: 1.5rem;
+      margin-bottom: 5px;
+    }
+    p {
+      color: white;
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+  }
+
+  /* Interacción Premium */
+  &:hover {
+    border-color: #ffcc00;
+    img {
+      opacity: 1;
+      transform: scale(1.1);
+    }
+  }
+}
+
+/* LÓGICA DE MOVIMIENTO SIN SALTOS */
+@keyframes linearScroll {
+  0% { transform: translateX(0); }
+  /* Se desplaza exactamente la longitud del primer grupo (6 tarjetas + gaps) */
+  100% { transform: translateX(calc(-350px * 6 - 30px * 6)); }
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .glass-card {
+    min-width: 280px;
+    height: 380px;
+  }
+  @keyframes linearScroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(calc(-280px * 6 - 30px * 6)); }
+  }
+}

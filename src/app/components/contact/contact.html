@@ -1,0 +1,66 @@
+<section class="contact-section" id="contacto">
+  <div class="container">
+    <h2 class="section-title">Solicita tu <span class="yellow">Cotización</span></h2>
+    <p class="section-subtitle">Completa el formulario y te contactaremos por WhatsApp al instante.</p>
+
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="info-card">
+          <span class="icon">📍</span>
+          <div>
+            <h4>Ubicación</h4>
+            <a href="https://maps.google.com/?q=Calle+San+Martin+241,+Chancay+15131,+Perú" target="_blank"
+              class="location-link">
+              Calle San Martin 241, Chancay 15131, Perú
+            </a>
+          </div>
+        </div>
+        <div class="info-card">
+          <span class="icon">📱</span>
+          <div>
+            <h4>WhatsApp</h4>
+            <p>+51 992 171 006</p>
+          </div>
+        </div>
+        <div class="info-card">
+          <span class="icon">✉️</span>
+          <div>
+            <h4>Correo</h4>
+            <p>ipconfigchancay@gmail.com</p>
+          </div>
+        </div>
+      </div>
+
+      <form class="contact-form" (ngSubmit)="enviarSolicitud()">
+        <div class="form-group">
+          <label>Nombre Completo</label>
+          <input type="text" name="nombre" [(ngModel)]="nombre" placeholder="Ej: Juan Pérez" required>
+        </div>
+
+        <div class="form-group">
+          <label>Celular</label>
+          <input type="tel" name="celular" [(ngModel)]="celular" placeholder="987 654 321" required>
+        </div>
+
+        <div class="form-group">
+          <label>Servicio Interesado</label>
+          <select name="servicio" [(ngModel)]="servicio" required>
+            <option value="" disabled selected>Selecciona un servicio</option>
+            <option value="Soporte Técnico">Soporte Técnico</option>
+            <option value="Instalación de Programas">Instalación de Programas</option>
+            <option value="Cámaras de Seguridad">Cámaras de Seguridad</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Mensaje o Detalle</label>
+          <textarea name="mensaje" [(ngModel)]="mensaje" rows="4" placeholder="Cuéntanos qué necesitas..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-send">
+          Enviar Solicitud a WhatsApp
+        </button>
+      </form>
+    </div>
+  </div>
+</section>

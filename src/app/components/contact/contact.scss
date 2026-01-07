@@ -1,0 +1,147 @@
+.contact-section {
+  background-color: #000000; /* Fondo negro */
+  padding: 100px 5%;
+  color: white;
+
+  .section-title {
+    text-align: center;
+    font-size: 2.8rem;
+    margin-bottom: 10px;
+    .yellow { color: #ffcc00; }
+  }
+
+  .section-subtitle {
+    text-align: center;
+    color: #888;
+    margin-bottom: 60px;
+  }
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr; /* En PC: Info 40% - Formulario 60% */
+  gap: 50px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* --- TARJETAS DE INFORMACIÓN --- */
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+
+  .info-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: #111;
+    padding: 20px;
+    border-radius: 10px;
+    border-left: 4px solid #ffcc00;
+
+    .icon { font-size: 2rem; }
+    h4 { color: #ffcc00; margin-bottom: 5px; }
+    p { color: #ccc; }
+  }
+}
+
+/* --- ESTILOS DEL FORMULARIO --- */
+.contact-form {
+  background: #111;
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+
+  .form-group {
+    margin-bottom: 20px;
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: #ffcc00;
+      font-weight: 500;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      background: #222;
+      border: 1px solid #333;
+      border-radius: 5px;
+      color: white;
+      font-size: 1rem;
+
+      &:focus {
+        outline: none;
+        border-color: #ffcc00; /* El borde brilla en amarillo al escribir */
+      }
+    }
+  }
+
+  .btn-send {
+    width: 100%;
+    padding: 15px;
+    background: #ffcc00;
+    color: black;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: 0.3s;
+
+    &:hover {
+      background: white;
+      transform: translateY(-3px);
+    }
+  }
+}
+
+/* --- RESPONSIVE PARA CELULAR --- */
+@media (max-width: 900px) {
+  .contact-grid {
+    grid-template-columns: 1fr; /* Una sola columna en celulares */
+    gap: 40px;
+  }
+
+  .contact-section .section-title {
+    font-size: 2rem;
+  }
+}
+.location-link {
+  color: #ccc; /* Gris claro por defecto */
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: 0.3s ease;
+  display: inline-block;
+  margin-top: 5px;
+
+  &:hover {
+    color: #ffcc00; /* Cambia a amarillo IPConfig al pasar el mouse */
+    text-decoration: underline; /* Subrayado para indicar que es un link */
+    transform: translateX(5px); /* Pequeño movimiento a la derecha */
+  }
+}
+
+.info-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 204, 0, 0.1);
+  
+  .icon {
+    font-size: 1.5rem;
+    background: #ffcc00;
+    color: black;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+  }
+}

@@ -1,0 +1,144 @@
+/* Estilos generales del Header que ya conoces con ajustes de espaciado */
+.header {
+  background-color: #000000;
+  width: 100%;
+  position: fixed;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 2px solid #ffcc00;
+
+  .header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.6rem 5%;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  /* --- Logo Estilo Premium --- */
+  .logo-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    .pro-logo {
+      height: 50px;
+      border-radius: 50%;
+      border: 2px solid #ffcc00;
+    }
+    .brand-text {
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 1.3rem;
+      .highlight { color: #ffcc00; }
+    }
+  }
+
+  /* --- Menú con los 3 campos --- */
+  .nav-menu {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+
+    a {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+      
+      /* Efecto hover amarillo */
+      &:hover { color: #ffcc00; }
+    }
+
+    /* Botón especial para Contacto */
+    .btn-quote {
+      background-color: #ffcc00;
+      color: #000000;
+      padding: 10px 20px;
+      border-radius: 5px;
+      font-weight: bold;
+      
+      &:hover {
+        background-color: #ffffff;
+        transform: scale(1.05);
+      }
+    }
+  }
+}
+.main-header {
+  background-color: rgba(0, 0, 0, 0.95);
+  backdrop-filter: blur(10px);
+  padding: 15px 5%;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 1px solid rgba(255, 204, 0, 0.2);
+
+  .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+}
+
+.nav-menu ul {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+
+  li a {
+    color: white;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px; /* Espacio entre icono y texto */
+    transition: 0.3s;
+
+    i {
+      color: #ffcc00; /* Iconos en amarillo por defecto */
+      font-size: 1rem;
+    }
+
+    &:hover {
+      color: #ffcc00;
+      i { transform: translateY(-2px); } /* Pequeño salto al pasar el mouse */
+    }
+  }
+
+  /* Estilo especial para el botón de Cotizar */
+  .btn-nav {
+    background: #ffcc00;
+    color: black !important;
+    padding: 8px 18px;
+    border-radius: 5px;
+    
+    i { color: black; } /* Icono negro sobre fondo amarillo */
+
+    &:hover {
+      background: white;
+      i { color: black; }
+    }
+  }
+}
+
+/* RESPONSIVE: En móviles ocultamos el texto y dejamos solo iconos o viceversa */
+@media (max-width: 768px) {
+  .nav-menu ul {
+    gap: 15px;
+    li a span { display: none; } /* Podrías ocultar el texto en móviles muy pequeños */
+  }
+}
+
+/* --- Responsive para Celular --- */
+@media (max-width: 768px) {
+  .header .nav-menu {
+    gap: 15px;
+    a { font-size: 0.8rem; } /* En celular hacemos la letra más pequeña para que quepan los 3 */
+    .btn-quote { padding: 6px 12px; }
+  }
+}

@@ -1,0 +1,14 @@
+/* Reset de fábrica: elimina márgenes que traen los navegadores por defecto */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif; /* O la fuente que prefieras */
+  background-color: #ffffff;
+}
+html {
+  scroll-behavior: smooth; /* Esto hace que el salto del ancla sea una animación suave */
+}

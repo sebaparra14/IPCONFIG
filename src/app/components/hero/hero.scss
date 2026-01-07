@@ -1,0 +1,134 @@
+.hero-about-section {
+  width: 100%;
+  min-height: 100vh; /* Ocupa al menos toda la altura de la pantalla */
+  margin-top: 70px;  /* Espacio para el header fijo */
+  background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.8)), 
+             url('/img/ipconfig2.png');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.overlay {
+  width: 100%;
+  padding: 60px 5%;
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr; /* El Hero es un poco más ancho que el About */
+  gap: 50px;
+  max-width: 1200px;
+  margin: 0 auto;
+  align-items: center;
+}
+
+/* --- ESTILOS DEL HERO (Izquierda) --- */
+.hero-main {
+  color: white;
+
+  h1 {
+    font-size: 3.5rem;
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 25px;
+    .yellow { color: #ffcc00; }
+  }
+
+  .subtitle {
+    font-size: 1.4rem;
+    color: #cccccc;
+    margin-bottom: 40px;
+    max-width: 500px;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 20px;
+
+    .btn-primary {
+      background: #ffcc00;
+      color: black;
+      padding: 15px 30px;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 5px;
+      transition: 0.3s;
+      &:hover { background: white; transform: translateY(-3px); }
+    }
+
+    .btn-secondary {
+      border: 2px solid white;
+      color: white;
+      padding: 13px 30px;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 5px;
+      transition: 0.3s;
+      &:hover { background: white; color: black; }
+    }
+  }
+}
+
+/* --- ESTILOS DEL ABOUT (Derecha - Tarjeta Flotante) --- */
+.about-card {
+  background: rgba(255, 255, 255, 0.05); /* Fondo blanco ultra transparente */
+  backdrop-filter: blur(10px);          /* Efecto de vidrio esmerilado (Glassmorphism) */
+  padding: 40px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 204, 0, 0.3);
+  color: white;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+
+  .badge {
+    background: #ffcc00;
+    color: black;
+    padding: 5px 12px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    border-radius: 20px;
+    text-transform: uppercase;
+  }
+
+  h3 {
+    font-size: 1.8rem;
+    margin: 20px 0;
+    .yellow { color: #ffcc00; }
+  }
+
+  p {
+    line-height: 1.6;
+    color: #dddddd;
+    margin-bottom: 30px;
+  }
+
+  .stats {
+    list-style: none;
+    padding: 0;
+    li {
+      margin-bottom: 10px;
+      font-size: 1rem;
+      strong { color: #ffcc00; font-size: 1.2rem; }
+    }
+  }
+}
+
+/* --- RESPONSIVE: De PC a Celular --- */
+@media (max-width: 992px) {
+  .content-grid {
+    grid-template-columns: 1fr; /* Una sola columna en tablets y móviles */
+    text-align: center;
+  }
+
+  .hero-main {
+    h1 { font-size: 2.5rem; }
+    .subtitle { margin: 0 auto 30px; }
+    .hero-btns { justify-content: center; }
+  }
+
+  .about-card {
+    margin-top: 30px;
+  }
+}
